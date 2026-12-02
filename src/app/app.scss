@@ -1,0 +1,166 @@
+@use "sass:color";
+$color-bg: #0f172a;
+$color-card-bg: #ffffff;
+$color-primary: #1e3a8a;
+$color-accent: #dc2626; /* Rouge Noël */
+$color-gold: #d97706;   /* Or */
+$color-green: #15803d;  /* Vert Sapin */
+
+.christmas-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  min-height: 100vh;
+
+  .header {
+    text-align: center;
+    margin-bottom: 3rem;
+
+    h1 {
+      font-size: 2.5rem;
+      color: $color-accent;
+      margin-bottom: 0.5rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+    p {
+      color: #64748b;
+      font-size: 1.1rem;
+    }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .card {
+    background: $color-card-bg;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+    }
+
+    &.reserved {
+      opacity: 0.8;
+      filter: grayscale(20%);
+    }
+
+    .image-container {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: transform 0.5s ease;
+      }
+
+      &:hover img {
+        transform: scale(1.05);
+      }
+
+      .price-tag {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: rgba(0, 0, 0, 0.75);
+        color: white;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: bold;
+        backdrop-filter: blur(4px);
+      }
+
+      .reserved-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(21, 128, 61, 0.85);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+        backdrop-filter: blur(2px);
+      }
+    }
+
+    .content {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+
+      h3 {
+        font-size: 1.25rem;
+        color: #1e293b;
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+
+        a, button {
+          flex: 1;
+          padding: 10px;
+          border-radius: 8px;
+          font-weight: 600;
+          text-align: center;
+          cursor: pointer;
+          font-size: 0.9rem;
+          text-decoration: none;
+          transition: background-color 0.2s, transform 0.1s;
+
+          &:active {
+            transform: scale(0.98);
+          }
+        }
+
+        .btn-link {
+          background-color: #f1f5f9;
+          color: #475569;
+          border: 1px solid #cbd5e1;
+
+          &:hover {
+            background-color: #e2e8f0;
+            color: #1e293b;
+          }
+        }
+
+        .btn-reserve {
+          background-color: $color-accent;
+          color: white;
+          border: none;
+
+          &:hover {
+            background-color: color.adjust($color-accent, $lightness: -8%);          }
+        }
+      }
+    }
+  }
+}
+
+// .image-container {
+//   width: 100%;
+//   max-height: 600px; /* Limite la hauteur maximale sur grand écran */
+//   object-fit: contain; /* Garantit que toute l'image est visible */
+//   background-color: #f0f0f0; /* Optionnel : ajoute un fond si l'image ne remplit pas tout */
+// }
