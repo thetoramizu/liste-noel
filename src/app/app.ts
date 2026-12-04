@@ -83,7 +83,7 @@ export class App {
       name: 'Nifeliz Moteur Turbofan Maquette à Construire',
       image: 'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/818KLOb4EcL._AC_SL1500_.jpg',
       link: 'https://www.amazon.fr/Nifeliz-Technologie-construction-Collectionner-NF10317/dp/B0FL6NRGFB',
-      price: '130 €'
+      price: '130 €',
       reserved: false
     }, 
   ];
